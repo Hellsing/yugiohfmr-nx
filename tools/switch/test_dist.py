@@ -39,6 +39,9 @@ class StaleBuildTests(unittest.TestCase):
                 touch(out, f"{dist.NAME}-dev-old-switch.nro"),
                 touch(out, f"{dist.NAME}-dev-old-switch.zip.sha256"),
                 touch(out, f"{dist.NAME}-v0.3.0-switch.1-switch.size.json"),
+                touch(out, f"{dist.LEGACY_NAME}-dev-old-switch.nro"),
+                touch(out, f"{dist.LEGACY_NAME}-dev-old-switch.zip.sha256"),
+                touch(out, f"{dist.LEGACY_NAME}-{VERSION}-switch.nro"),
             ]
             unrelated = [
                 touch(out, "README.txt"),
@@ -72,6 +75,8 @@ class StaleBuildTests(unittest.TestCase):
                 touch(out, f"{dist.NAME}-dev-old-switch.nro"),
                 touch(out, f"{dist.NAME}-dev-old-switch.zip"),
                 touch(out, f"{dist.NAME}-dev-old-switch.zip.sha256"),
+                touch(out, f"{dist.LEGACY_NAME}-dev-old-switch.nro"),
+                touch(out, f"{dist.LEGACY_NAME}-dev-old-switch.zip.sha256"),
             ]
             unrelated = touch(out, "keep-me.txt")
             old_debug = out / "debug" / "dev-old"
@@ -129,11 +134,17 @@ class CommandLineTests(unittest.TestCase):
             f"{dist.NAME}-{VERSION}-switch.zip.sha256",
             f"{dist.NAME}-{VERSION}-switch.size.json",
             f"{dist.NAME}-{VERSION}-switch.build-info.json",
+            f"{dist.LEGACY_NAME}-{VERSION}-switch.nro",
+            f"{dist.LEGACY_NAME}-{VERSION}-switch.zip.sha256",
+            f"{dist.LEGACY_NAME}-{VERSION}-switch.size.json",
+            f"{dist.LEGACY_NAME}-{VERSION}-switch.build-info.json",
         ]
         for name in names:
             with self.subTest(name=name):
                 self.assertIsNotNone(dist.BUILD_FILE_RE.fullmatch(name))
-        self.assertIsNone(dist.BUILD_FILE_RE.fullmatch("yfm-redecomp-notes.md"))
+        for name in ("yugiohfmr-nx-notes.md", "yfm-redecomp-notes.md"):
+            with self.subTest(name=name):
+                self.assertIsNone(dist.BUILD_FILE_RE.fullmatch(name))
 
 
 if __name__ == "__main__":

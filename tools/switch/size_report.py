@@ -2,7 +2,7 @@
 """Report where a Switch homebrew .nro's bytes go.
 
     python3 tools/switch/size_report.py
-    python3 tools/switch/size_report.py --nro dist/yfm-redecomp-*.nro \\
+    python3 tools/switch/size_report.py --nro dist/yugiohfmr-nx-*.nro \\
         --elf tmp/switch/memories.elf --json dist/report.size.json
 
 The .nro header gives the text, rodata and data segment sizes and the bss

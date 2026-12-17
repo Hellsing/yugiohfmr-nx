@@ -103,7 +103,7 @@ def get(params: dict[str, str]) -> list[dict]:
     url = API + "?" + urllib.parse.urlencode(params)
     for attempt in range(4):
         request = urllib.request.Request(
-            url, headers={"User-Agent": "yfm-redecomp-research/1.0"}
+            url, headers={"User-Agent": "yugiohfmr-nx-research/1.0"}
         )
         try:
             with urllib.request.urlopen(request, timeout=30) as response:

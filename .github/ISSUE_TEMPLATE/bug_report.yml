@@ -64,7 +64,7 @@ body:
     id: mods
     attributes:
       label: Mods enabled
-      description: Built-in mods and any data mods in sdmc:/switch/yfm-redecomp/mods/.
+      description: Built-in mods and any data mods in sdmc:/switch/yugiohfmr-nx/mods/.
       placeholder: "3D Monsters on; AI Hard Mode on; starchip 5x"
     validations:
       required: false
@@ -101,7 +101,7 @@ body:
     attributes:
       label: Log
       description: |
-        Attach `sdmc:/switch/yfm-redecomp/log.txt` (and `log-previous.txt` if the
+        Attach `sdmc:/switch/yugiohfmr-nx/log.txt` (and `log-previous.txt` if the
         crash happened during a restart). A short excerpt is fine if the full log
         is large.
       render: text

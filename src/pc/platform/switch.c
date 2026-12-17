@@ -193,6 +193,12 @@ static void read_environment(void)
  * log.txt in PATHS_SWITCH_DIR; then check_layout. */
 int Switch_EarlyInit(char *why, size_t size)
 {
+    int migration = -2; /* -2 when there was no install folder from before the rename */
+    /* The install folder before the rename: what it holds and the new folder
+     * lacks is carried over, over nothing. A conflict stays in the old
+     * folder, and either way the game starts. Said once stderr is the log. */
+    if (!access(PATHS_SWITCH_LEGACY_DIR, F_OK))
+        migration = Paths_MoveMissing(PATHS_SWITCH_LEGACY_DIR, PATHS_SWITCH_DIR);
     make_folders();
     if (__nxlink_host.s_addr && R_SUCCEEDED(socketInitializeDefault()) && nxlinkStdio() >= 0) {
         /* stdout and stderr go to the terminal */
@@ -211,6 +217,16 @@ int Switch_EarlyInit(char *why, size_t size)
     }
     setvbuf(stdout, NULL, _IONBF, 0);
     setvbuf(stderr, NULL, _IONBF, 0);
+    if (migration != -2) {
+        if (!migration)
+            fprintf(stderr, "memories-pc: moved %s to %s\n", PATHS_SWITCH_LEGACY_DIR, PATHS_SWITCH_DIR);
+        else if (migration > 0)
+            fprintf(stderr, "memories-pc: %s already has some of its files; what is left stays in %s\n",
+                    PATHS_SWITCH_DIR, PATHS_SWITCH_LEGACY_DIR);
+        else
+            fprintf(stderr, "memories-pc: could not move everything in %s to %s; what is left stays there\n",
+                    PATHS_SWITCH_LEGACY_DIR, PATHS_SWITCH_DIR);
+    }
     read_environment();
     {
         /* The linked-in code mods' folders (mod.json), which the Mods menu

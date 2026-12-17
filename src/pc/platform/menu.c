@@ -2177,7 +2177,7 @@ static void show_system_info(void)
         Paths_WriteReason(why, sizeof(why), path);
     }
     Monitor_Facts(facts, sizeof(facts));
-    snprintf(text, sizeof(text), "YFM Re-Decomp %s\n%s", Update_VersionLabel(), facts);
+    snprintf(text, sizeof(text), "yugiohfmr-nx %s\n%s", Update_VersionLabel(), facts);
     if (file) {
         saved = fputs(text, file) >= 0;
         saved = !fclose(file) && saved;
@@ -2357,7 +2357,7 @@ static void share_replay(const char *file)
 {
     static const char *const ok[] = {"OK"};
     char why[600];
-    if (!Android_ShareFile(file, REPLAY_MIME, "YFM Re-Decomp replay", why, sizeof(why)))
+    if (!Android_ShareFile(file, REPLAY_MIME, "yugiohfmr-nx replay", why, sizeof(why)))
         Menu_ShowNotice("Replay not shared", why, ok, 1, 0, NULL);
 }
 

@@ -6,11 +6,11 @@
 
 Two files, both from the same .nro:
 
-  yfm-redecomp-<version>-switch.nro  the program alone: copied into
-      sdmc:/switch/ it makes sdmc:/switch/yfm-redecomp/ (game/, mods/,
+  yugiohfmr-nx-<version>-switch.nro  the program alone: copied into
+      sdmc:/switch/ it makes sdmc:/switch/yugiohfmr-nx/ (game/, mods/,
       user/) on its first start (src/pc/platform/switch.c).
-  yfm-redecomp-<version>-switch.zip  unpacked onto the SD card's root:
-      switch/yfm-redecomp.nro, and switch/yfm-redecomp/ with the official
+  yugiohfmr-nx-<version>-switch.zip  unpacked onto the SD card's root:
+      switch/yugiohfmr-nx.nro, and switch/yugiohfmr-nx/ with the official
       European languages' text, the mods the release ships, an empty
       game/ for the player's disc image, README.txt and LICENSE.
 
@@ -30,14 +30,14 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME = "yfm-redecomp"
+NAME = "yugiohfmr-nx"
 FOLDER = f"switch/{NAME}"
 GAME_README = """Put your raw image of Yu-Gi-Oh! Forbidden Memories (USA, SLUS-01411) here:
 the .bin file of a .bin/.cue pair. Any file name ending in .bin will do.
 Mods go in ../mods, one folder per mod.
 """
-README = """Yu-Gi-Oh! Forbidden Memories Re-Decomp for the Nintendo Switch ({version})
-==========================================================================
+README = """yugiohfmr-nx ({version})
+==========================
 
 A homebrew for a Switch running custom firmware (Atmosphere), started from
 the Homebrew Menu. It does not include the game: you need your own copy.
@@ -46,17 +46,29 @@ Installing
 ----------
 Unpack this archive onto the root of the SD card, so that you have:
 
-    sdmc:/switch/yfm-redecomp.nro
-    sdmc:/switch/yfm-redecomp/game/
-    sdmc:/switch/yfm-redecomp/mods/
+    sdmc:/switch/yugiohfmr-nx.nro
+    sdmc:/switch/yugiohfmr-nx/game/
+    sdmc:/switch/yugiohfmr-nx/mods/
 
 (The .nro alone in sdmc:/switch/ is enough too: it makes the folders on
 its first start.) Put your raw image of Forbidden Memories (USA,
-SLUS-01411), the .bin of a .bin/.cue pair, in sdmc:/switch/yfm-redecomp/game/.
+SLUS-01411), the .bin of a .bin/.cue pair, in sdmc:/switch/yugiohfmr-nx/game/.
 
 Start it in place of a game (hold R while you start any game, then choose
 it in the Homebrew Menu): started from the album, homebrew gets too little
 memory.
+
+Upgrading from yfm-redecomp
+---------------------------
+On first start after the rename, files in sdmc:/switch/yfm-redecomp/ that
+sdmc:/switch/yugiohfmr-nx/ does not already have -- user/ (saves, save
+states and settings), the disc in game/, additional mods, and
+environment.txt -- are moved into sdmc:/switch/yugiohfmr-nx/. Files this
+release already puts in sdmc:/switch/yugiohfmr-nx/ are never replaced; any
+old files it already has stay in sdmc:/switch/yfm-redecomp/, and the old
+folder is removed once it is empty. Once your saves are confirmed, delete
+sdmc:/switch/yfm-redecomp/ if it still exists, and
+sdmc:/switch/yfm-redecomp.nro.
 
 Controls
 --------
@@ -67,13 +79,13 @@ The touch screen works on the bar as well.
 
 Files
 -----
-Saves and settings: sdmc:/switch/yfm-redecomp/user/
-Log of the last start: sdmc:/switch/yfm-redecomp/log.txt
+Saves and settings: sdmc:/switch/yugiohfmr-nx/user/
+Log of the last start: sdmc:/switch/yugiohfmr-nx/log.txt
 
 Mods
 ----
 Turn mods on and off in the Mods menu. The ones in
-sdmc:/switch/yfm-redecomp/mods/ come with this release; their code
+sdmc:/switch/yugiohfmr-nx/mods/ come with this release; their code
 (3D Monsters, AI Hard Mode, Hand Camera, Yamyi Mods, StarChip multiplier)
 is part of the .nro.
 Data mods (texture packs, card and drop changes) work: put each one's

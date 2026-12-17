@@ -162,7 +162,7 @@ def run(args: argparse.Namespace) -> int:
         check_remote(
             report,
             "origin",
-            "Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced",
+            "Hellsing/yugiohfmr-nx",
         )
         check_config(report)
         build_ready, build_detail = check_platform(report)

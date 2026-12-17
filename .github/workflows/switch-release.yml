@@ -159,18 +159,18 @@ jobs:
       - name: Report the .nro size
         run: |
           python tools/switch/size_report.py \
-            --nro "dist/yfm-redecomp-${PACKAGE_VERSION}-switch.nro" \
+            --nro "dist/yugiohfmr-nx-${PACKAGE_VERSION}-switch.nro" \
             --elf tmp/switch/memories.elf \
-            --json "dist/yfm-redecomp-${PACKAGE_VERSION}-switch.size.json"
+            --json "dist/yugiohfmr-nx-${PACKAGE_VERSION}-switch.size.json"
       - name: Upload the Switch homebrew
         uses: actions/upload-artifact@v4
         with:
-          name: yfm-redecomp-switch
+          name: yugiohfmr-nx-switch
           path: |
-            dist/yfm-redecomp-*-switch.nro
-            dist/yfm-redecomp-*-switch.zip
-            dist/yfm-redecomp-*-switch.*.sha256
-            dist/yfm-redecomp-*-switch.size.json
+            dist/yugiohfmr-nx-*-switch.nro
+            dist/yugiohfmr-nx-*-switch.zip
+            dist/yugiohfmr-nx-*-switch.*.sha256
+            dist/yugiohfmr-nx-*-switch.size.json
           if-no-files-found: error
           retention-days: 14
 
@@ -190,7 +190,7 @@ jobs:
             docs/releases
       - uses: actions/download-artifact@v4
         with:
-          name: yfm-redecomp-switch
+          name: yugiohfmr-nx-switch
           path: release
       - name: Create or update the draft release
         env:
@@ -213,7 +213,7 @@ jobs:
             cat > notes.md <<EOF
           Nintendo Switch homebrew ($kind) for \`$RELEASE_TAG\`.
 
-          **Install:** unpack \`yfm-redecomp-$RELEASE_TAG-switch.zip\` onto the SD card's root (or copy the \`.nro\` alone into \`sdmc:/switch/\`), put your USA disc's \`.bin\` in \`sdmc:/switch/yfm-redecomp/game/\` and start the homebrew **in place of a game** (hold **R** while starting any game). See the [README](https://github.com/$GH_REPO#readme).
+          **Install:** unpack \`yugiohfmr-nx-$RELEASE_TAG-switch.zip\` onto the SD card's root (or copy the \`.nro\` alone into \`sdmc:/switch/\`), put your USA disc's \`.bin\` in \`sdmc:/switch/yugiohfmr-nx/game/\` and start the homebrew **in place of a game** (hold **R** while starting any game). See the [README](https://github.com/$GH_REPO#readme).
 
           EOF
             generated=(--generate-notes)

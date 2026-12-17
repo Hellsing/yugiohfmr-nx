@@ -1,4 +1,4 @@
-﻿# AGENTS.md — Yu-Gi-Oh! Forbidden Memories Recompiled (Nintendo Switch)
+﻿# AGENTS.md — yugiohfmr-nx (Nintendo Switch)
 
 This is the operating contract for every AI agent working in this repository.
 It does not replace the project's own documentation. It says which document wins,
@@ -26,9 +26,11 @@ Switch 1 running Atmosphère. This is a standalone Switch project based on the
 original Yu-Gi-Oh! Forbidden Memories Recompiled work; it is not a fork that
 tracks upstream releases.
 
-**What ships.** `yfm-redecomp-<version>-switch.nro` and
-`yfm-redecomp-<version>-switch.zip`, with SHA-256 files, built from a tag on
-`ubuntu-24.04` and drafted as a GitHub release.
+**What ships.** `yugiohfmr-nx-<version>-switch.nro` and
+`yugiohfmr-nx-<version>-switch.zip`, with SHA-256 files, built from a tag on
+`ubuntu-24.04` and drafted as a GitHub release. It installs to
+`sdmc:/switch/yugiohfmr-nx/`; on first start it moves old install data from
+`sdmc:/switch/yfm-redecomp/` without replacing the ZIP's files.
 
 **What never ships.** Retail disc data, BIOS files, encryption keys, memory-card
 images, or any user save. The player supplies their own legally obtained disc.

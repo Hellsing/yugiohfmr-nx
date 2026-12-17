@@ -1,15 +1,15 @@
 <div align="center">
 
-# Yu-Gi-Oh! Forbidden Memories — Switch Enhanced
+# yugiohfmr-nx
 
 **The PS1 classic, rebuilt in C and running natively on Nintendo Switch — with field-aware fusion help, guardian star grading and TCG frame colors.**
 
 [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/3329-yu-gi-oh-forbidden-memories/)
-[![Latest release](https://img.shields.io/github/v/release/Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced?label=release&color=1f6feb)](https://github.com/Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced/releases/latest)
-[![License: MIT](https://img.shields.io/github/license/Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced?color=2ea043)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Hellsing/yugiohfmr-nx?label=release&color=1f6feb)](https://github.com/Hellsing/yugiohfmr-nx/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/Hellsing/yugiohfmr-nx?color=2ea043)](LICENSE)
 ![Platform: Nintendo Switch](https://img.shields.io/badge/platform-Nintendo%20Switch-e60012)
 
-[Download](#install) · [Highlights](#switch-enhanced-highlights) · [Duel helpers](#duel-helpers) · [Build](#build) · [Credits](#credits)
+[Download](#install) · [Highlights](#highlights) · [Duel helpers](#duel-helpers) · [Build](#build) · [Credits](#credits)
 
 </div>
 
@@ -18,14 +18,14 @@
 > [!IMPORTANT]
 > **Bring your own disc.** No disc image, BIOS, save or key is included. The only game text shipped is the project's existing European translation packs. You need a legally obtained **USA** copy of *Yu-Gi-Oh! Forbidden Memories* (SLUS-01411).
 
-This is the standalone **Switch Enhanced** build of *Yu-Gi-Oh! Forbidden Memories*: the PlayStation game decompiled into C that matches the retail executable, and ported to run as native homebrew on a Nintendo Switch 1 with Atmosphère.
+This is the standalone **yugiohfmr-nx** build of *Yu-Gi-Oh! Forbidden Memories*: the PlayStation game decompiled into C that matches the retail executable, and ported to run as native homebrew on a Nintendo Switch 1 with Atmosphère.
 
-It is based on [Yu-Gi-Oh! Forbidden Memories Recompiled](https://github.com/krystalgamer/Yu-Gi-Oh-Forbidden-Memories-Recompiled) by Jose Silva (krystalgamer) and the [Switch port](https://github.com/hitaloose/Yu-Gi-Oh-Forbidden-Memories-Recompiled) by Hitalo Loose (hitaloose). The PC, macOS and Android builds, FM Editor, mod SDK and matching tools live in the original project and are not maintained here. This repository is not affiliated with or endorsed by the original authors or Konami; Switch problems belong in [this repository's issues](https://github.com/Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced/issues).
+It is based on [Yu-Gi-Oh! Forbidden Memories Recompiled](https://github.com/krystalgamer/Yu-Gi-Oh-Forbidden-Memories-Recompiled) by Jose Silva (krystalgamer) and the [Switch port](https://github.com/hitaloose/Yu-Gi-Oh-Forbidden-Memories-Recompiled) by Hitalo Loose (hitaloose). The PC, macOS and Android builds, FM Editor, mod SDK and matching tools live in the original project and are not maintained here. This repository is not affiliated with or endorsed by the original authors or Konami; Switch problems belong in [this repository's issues](https://github.com/Hellsing/yugiohfmr-nx/issues).
 
 > [!TIP]
 > **Three changes lead this build:** the fusion helper can plan onto a monster you already control, the guardian star helper grades both stars against the real field, and TCG frame colors plus dynamic field borders are on by default. They are covered in [Duel helpers](#duel-helpers).
 
-## Switch Enhanced highlights
+## Highlights
 
 | | What changed | Why it matters |
 |:--:|---|---|
@@ -104,12 +104,14 @@ The hand, the card view and the board agree: printed purple and blue always win,
 
 ## Install
 
-1. Download `yfm-redecomp-<version>-switch.zip` from [Releases](https://github.com/Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced/releases/latest).
-2. Unpack it onto the SD card's root. Or copy `yfm-redecomp-<version>-switch.nro` alone into `sdmc:/switch/`: the first start creates `sdmc:/switch/yfm-redecomp/` with `game/`, `mods/` and `user/`.
-3. Put your USA disc's `.bin` in `sdmc:/switch/yfm-redecomp/game/`.
+1. Download `yugiohfmr-nx-<version>-switch.zip` from [Releases](https://github.com/Hellsing/yugiohfmr-nx/releases/latest).
+2. Unpack it onto the SD card's root. Or copy `yugiohfmr-nx-<version>-switch.nro` alone into `sdmc:/switch/`: the first start creates `sdmc:/switch/yugiohfmr-nx/` with `game/`, `mods/` and `user/`.
+3. Put your USA disc's `.bin` in `sdmc:/switch/yugiohfmr-nx/game/`.
 4. Start the homebrew **in place of a game**: hold **R** while starting any game and choose it in the Homebrew Menu. From the album it gets too little memory.
 
 To update, unpack the new release over the old one. Saves, states and settings stay in `user/`.
+
+Upgrading from `yfm-redecomp`: on its first start, this build moves what the release ZIP did not already put in `sdmc:/switch/yugiohfmr-nx/` out of `sdmc:/switch/yfm-redecomp/` — `user/` (saves, save states and settings), the disc in `game/`, additional mods and `environment.txt` — without replacing the ZIP's files. The old folder only keeps files the new folder already has (never overwritten) and is removed once empty. Once your saves are confirmed, delete `sdmc:/switch/yfm-redecomp/` if it still exists, and the old `.nro`.
 
 ## Controls
 
@@ -126,17 +128,17 @@ While the bar is shown, the controller drives the menus and the game gets no but
 
 ## Mods
 
-Seven mods ship in the ZIP. Five are code mods linked into the `.nro` and switched in **Game > Mods**: 3D Monsters, Hand Camera, AI Hard Mode, Yamyi Mods and the StarChip multiplier (1x–100x). 3D Monsters and Hand Camera start on; the other three start off. **TCG card borders** and **Drop missing cards** are data-only and read from `sdmc:/switch/yfm-redecomp/mods/`; `card-borders` ships enabled, `drop-missing-cards` does not.
+Seven mods ship in the ZIP. Five are code mods linked into the `.nro` and switched in **Game > Mods**: 3D Monsters, Hand Camera, AI Hard Mode, Yamyi Mods and the StarChip multiplier (1x–100x). 3D Monsters and Hand Camera start on; the other three start off. **TCG card borders** and **Drop missing cards** are data-only and read from `sdmc:/switch/yugiohfmr-nx/mods/`; `card-borders` ships enabled, `drop-missing-cards` does not.
 
 A `.nro`-only install has the five code mods but not the two data mods; use the ZIP to get the TCG colors and the drop table.
 
-For the **Forbidden Memories HD** pack, download `yfm-redecomp-hd-mod-<version>.zip` from the [original project's releases](https://github.com/krystalgamer/Yu-Gi-Oh-Forbidden-Memories-Recompiled/releases), unpack its `mods/assets-hd` into `sdmc:/switch/yfm-redecomp/mods/`, and pick **Video > Resolution > Internal 2x** or more.
+For the **Forbidden Memories HD** pack, download `yfm-redecomp-hd-mod-<version>.zip` from the [original project's releases](https://github.com/krystalgamer/Yu-Gi-Oh-Forbidden-Memories-Recompiled/releases), unpack its `mods/assets-hd` into `sdmc:/switch/yugiohfmr-nx/mods/`, and pick **Video > Resolution > Internal 2x** or more.
 
 Other code mods do not run: Horizon gives homebrew no executable memory, so only code linked into the `.nro` can run. Any other code mod stays off in the Mods window with an explanation.
 
 ## Saves and save states
 
-Saves, save states and settings live in `sdmc:/switch/yfm-redecomp/user/`.
+Saves, save states and settings live in `sdmc:/switch/yugiohfmr-nx/user/`.
 
 - **Save states** are in **File > Save state / Load state**, with **File > State slot** choosing the slot. A state is bound to the exact `.nro` build that made it (its GNU build ID); a state from another build is refused by design.
 - **From an emulator**: copy the memory card (`.mcr`, `.mcd`, `.srm`, `.gme`, `.mcs`, `.psv`, …) into `user/saves/` and pick **LOAD** on the title screen. The save is copied into an empty slot. Emulator save states are not memory cards; save in game first.
@@ -166,7 +168,7 @@ Linux and macOS Apple Silicon are supported. Windows cannot build the `.nro` nat
 python3 tools/switch/dist.py --jobs 8
 ```
 
-That builds, packages and smoke-tests into `dist/`. A local build gets the stable label `dev-local`; a release passes its own label, for example `--version v0.3.1.1`. `dist/` keeps only the latest build: the previous `yfm-redecomp-*-switch.*` files and debug bundles are replaced, not accumulated. It gets the versioned `.nro`, the SD-card `.zip`, a `.sha256` beside each, and a `.build-info.json`; `tmp/switch/` keeps the intermediates. The build fetches the pinned LLVM 21, builds the guest IR pass on the host, then links with devkitA64, libnx and the Switch portlibs. CI builds and packages on `ubuntu-24.04`. The toolchain, memory layout and packaging are in [Nintendo Switch](notes/switch.md).
+That builds, packages and smoke-tests into `dist/`. A local build gets the stable label `dev-local`; a release passes its own label, for example `--version v0.3.1.1`. `dist/` keeps only the latest build: the previous `yugiohfmr-nx-*-switch.*` files and debug bundles are replaced, not accumulated. It gets the versioned `.nro`, the SD-card `.zip`, a `.sha256` beside each, and a `.build-info.json`; `tmp/switch/` keeps the intermediates. The build fetches the pinned LLVM 21, builds the guest IR pass on the host, then links with devkitA64, libnx and the Switch portlibs. CI builds and packages on `ubuntu-24.04`. The toolchain, memory layout and packaging are in [Nintendo Switch](notes/switch.md).
 
 ### Host tests
 

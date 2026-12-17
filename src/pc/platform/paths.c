@@ -24,8 +24,10 @@
 #endif
 
 #define PATH_MAX_ 1024
-#define APP_NAME "YFM Re-Decomp"
-#define OLD_APP_NAME "YFM ReDecomp" /* what builds before 2026-09-22 called it */
+#define APP_NAME "yugiohfmr-nx"
+/* What the user folder was called before the rename, newest first: the
+ * pre-rename name, then what builds before 2026-09-22 called it. */
+static const char *const OLD_APP_NAMES[] = {"YFM Re-Decomp", "YFM ReDecomp"};
 
 static char user_dir[PATH_MAX_];
 static char program_dir[PATH_MAX_];
@@ -108,6 +110,183 @@ int Paths_MakeDirs(const char *path)
     if (make_dir(work)) return -1;
     return 0;
 }
+
+/* What is at `path`, without following a link: a folder, a link, or
+ * something else. 0 when a name is there, -1 with errno when it cannot be
+ * looked at. */
+static int move_kind(const char *path, int *is_dir, int *is_link)
+{
+    struct stat info;
+    *is_dir = 0;
+    *is_link = 0;
+#ifdef _WIN32
+    if (Memories_IsLink(path)) *is_link = 1;
+    if (stat(path, &info)) return *is_link ? 0 : -1; /* a link whose target is gone is still there */
+    *is_dir = !*is_link && S_ISDIR(info.st_mode);
+    return 0;
+#else
+    if (lstat(path, &info)) return -1;
+    if (S_ISLNK(info.st_mode)) {
+        *is_link = 1;
+        return 0;
+    }
+    *is_dir = S_ISDIR(info.st_mode);
+    return 0;
+#endif
+}
+
+/* Whether anything has the name `path`, a link that leads nowhere included;
+ * a name that cannot be looked at counts as taken. */
+static int move_taken(const char *path)
+{
+    struct stat info;
+    errno = 0;
+#ifdef _WIN32
+    return Memories_IsLink(path) || !stat(path, &info) || errno != ENOENT;
+#else
+    return !lstat(path, &info) || errno != ENOENT;
+#endif
+}
+
+/* The names in `folder`, copied, so the entries can be moved without walking
+ * an open folder while it changes (FAT and Windows can skip names then):
+ * 0 with `*names` (malloc'd, *count entries) to free, -1 on a read or
+ * allocation failure (nothing moved). */
+static int move_names(const char *folder, char ***names, size_t *count)
+{
+    char **list = NULL;
+    size_t used = 0, room = 0, i;
+    DIR *dir;
+    int failed = 0;
+    *names = NULL;
+    *count = 0;
+    if (!(dir = opendir(folder))) return -1;
+    while (!failed) {
+        struct dirent *item;
+        size_t length, next;
+        char **grown;
+        errno = 0;
+        if (!(item = readdir(dir))) {
+            failed = errno != 0;
+            break;
+        }
+        if (!strcmp(item->d_name, ".") || !strcmp(item->d_name, "..")) continue;
+        if (used == room) {
+            next = room ? room * 2 : 16;
+            if (next < room || next > (size_t)-1 / sizeof(*list)) {
+                failed = 1;
+                break;
+            }
+            grown = realloc(list, next * sizeof(*list));
+            if (!grown) {
+                failed = 1;
+                break;
+            }
+            list = grown;
+            room = next;
+        }
+        length = strlen(item->d_name) + 1;
+        if (!(list[used] = malloc(length))) {
+            failed = 1;
+            break;
+        }
+        memcpy(list[used], item->d_name, length);
+        used++;
+    }
+    closedir(dir);
+    if (failed) {
+        for (i = 0; i < used; i++) free(list[i]);
+        free(list);
+        return -1;
+    }
+    *names = list;
+    *count = used;
+    return 0;
+}
+
+#define MOVE_DEPTH_MAX 32
+
+/* Paths_MoveMissing with a depth cap, so a pathological tree cannot use up
+ * the Switch's stack. */
+static int move_missing(const char *from, const char *to, int depth)
+{
+    char **names;
+    size_t count, i;
+    int failed = 0, kept = 0;
+    int from_dir = 0, from_link = 0, to_dir = 0, to_link = 0;
+    if (depth > MOVE_DEPTH_MAX) return -1;
+    errno = 0;
+    if (move_kind(from, &from_dir, &from_link)) return errno == ENOENT ? 0 : -1;
+    if (from_link || !from_dir) return -1;
+    errno = 0;
+    if (move_kind(to, &to_dir, &to_link)) {
+        if (errno != ENOENT) return -1;
+        /* Nothing there yet: the whole folder in one move when it can be. */
+        if (!rename(from, to)) return 0;
+        if (Paths_MakeDirs(to)) return -1;
+    } else if (to_link || !to_dir) {
+        return -1;
+    }
+    if (move_names(from, &names, &count)) return -1;
+    for (i = 0; i < count; i++) {
+        char source[PATH_MAX_], destination[PATH_MAX_];
+        int source_dir = 0, source_link = 0;
+        if (snprintf(source, sizeof(source), "%s/%s", from, names[i]) >= (int)sizeof(source) ||
+            snprintf(destination, sizeof(destination), "%s/%s", to, names[i]) >= (int)sizeof(destination)) {
+            failed = 1; /* too long to name: left where it is */
+            continue;
+        }
+        if (move_kind(source, &source_dir, &source_link)) {
+            failed = 1;
+            continue;
+        }
+        if (!move_taken(destination)) {
+            /* Nothing of that name in `to`: the entry, a link included, moves
+             * whole without being followed. */
+            if (!rename(source, destination)) continue;
+            if (source_link || !source_dir) {
+                /* Only a real folder the rename refused is made and filled in
+                 * entry by entry; a file or a link that would not move stays. */
+                failed = 1;
+                continue;
+            }
+            if (Paths_MakeDirs(destination)) {
+                failed = 1;
+                continue;
+            }
+            {
+                int result = move_missing(source, destination, depth + 1);
+                if (result < 0) {
+                    failed = 1;
+                    /* `destination` was made for this merge, nothing else was
+                     * there before: remove it if the merge left it empty. */
+                    rmdir(destination);
+                } else if (result > 0) {
+                    kept = 1;
+                }
+            }
+        } else {
+            int destination_dir = 0, destination_link = 0;
+            if (move_kind(destination, &destination_dir, &destination_link)) {
+                failed = 1;
+                continue;
+            }
+            if (!source_link && source_dir && !destination_link && destination_dir) {
+                int result = move_missing(source, destination, depth + 1);
+                if (result < 0) failed = 1;
+                else if (result > 0) kept = 1;
+            } else {
+                kept = 1; /* already in `to`: stays in `from` */
+            }
+        }
+    }
+    for (i = 0; i < count; i++) free(names[i]);
+    free(names);
+    if (!rmdir(from)) return failed ? -1 : 0;
+    return failed ? -1 : kept ? 1 : -1;
+}
+
+int Paths_MoveMissing(const char *from, const char *to) { return move_missing(from, to, 0); }
 
 /* Everything above the last separator of a path. */
 static void directory_of(char *path)
@@ -558,11 +737,24 @@ const char *Paths_UserDir(void)
 #endif
         if (root[0]) {
             char old[PATH_MAX_];
+            size_t previous;
             snprintf(user_dir, sizeof(user_dir), "%s/" APP_NAME, root);
-            snprintf(old, sizeof(old), "%s/" OLD_APP_NAME, root);
-            /* Bring the old folder along under the new name, once. */
-            if (access(user_dir, F_OK) && !access(old, F_OK) && !rename(old, user_dir))
-                fprintf(stderr, "memories-pc: moved %s to %s\n", old, user_dir);
+            /* Bring the previous folders along under the new name, newest
+             * first: what one holds and the new folder lacks is moved, never
+             * over anything; a conflict stays in the old folder. */
+            for (previous = 0; previous < sizeof(OLD_APP_NAMES) / sizeof(OLD_APP_NAMES[0]); previous++) {
+                int result;
+                snprintf(old, sizeof(old), "%s/%s", root, OLD_APP_NAMES[previous]);
+                if (access(old, F_OK)) continue;
+                result = Paths_MoveMissing(old, user_dir);
+                if (!result)
+                    fprintf(stderr, "memories-pc: moved %s to %s\n", old, user_dir);
+                else if (result > 0)
+                    fprintf(stderr, "memories-pc: %s already has some of its files; what is left stays in %s\n",
+                            user_dir, old);
+                else
+                    fprintf(stderr, "memories-pc: could not move everything in %s to %s\n", old, user_dir);
+            }
             /* A player whose files went beside the game (an antivirus or
              * Controlled folder access kept this folder from being made)
              * has them copied here once this folder is there to take them;

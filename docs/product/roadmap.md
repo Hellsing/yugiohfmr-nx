@@ -35,7 +35,7 @@ reduction, not novelty.
   `cc0233b`. On 2026-12-08 the real `v0.3.1.1` audit reported G0–G4 and G6
   PASS with G5 NOT PERFORMED (the owner's recorded publish override); the
   release is
-  [v0.3.1.1](https://github.com/Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced/releases/tag/v0.3.1.1).
+  [v0.3.1.1](https://github.com/Hellsing/yugiohfmr-nx/releases/tag/v0.3.1.1).
   The all-pass branch is still proven on a synthetic fixture only: it needs a
   release whose console record passed.
 

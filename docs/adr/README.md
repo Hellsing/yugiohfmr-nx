@@ -19,3 +19,4 @@ dated, and states the context, the decision, and what it costs.
 | [0011](0011-field-card-identity-colors.md) | A field card has one color, and it is its own | Amended by 0012 |
 | [0012](0012-printed-summon-colors-outrank-the-summon.md) | A printed purple or blue frame outranks the summon | Accepted |
 | [0013](0013-upstream-sync-and-versioning.md) | Upstream syncs are explicit, and releases follow vX.Y.Z.N | Accepted |
+| [0014](0014-rebrand-to-yugiohfmr-nx.md) | The project is yugiohfmr-nx; old install data migrates | Accepted |

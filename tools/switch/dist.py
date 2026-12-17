@@ -22,10 +22,11 @@ to the packager, so the label inside the .nro cannot drift from the file
 names. test_package.py then checks the package.
 
 dist/ holds only the latest build: after a successful build this script
-removes the other ``yfm-redecomp-*-switch.*`` files and the other
-``debug/<version>/`` bundles, then writes the current one. The current
-version's files are overwritten in place; ``debug/<version>/`` is replaced
-rather than merged. --dry-run prints what would be removed.
+removes the other ``yugiohfmr-nx-*-switch.*`` files, any pre-rename
+``yfm-redecomp-*-switch.*`` files and the other ``debug/<version>/``
+bundles, then writes the current one. The current version's files are
+overwritten in place; ``debug/<version>/`` is replaced rather than merged.
+--dry-run prints what would be removed.
 
 --debug keeps the ELF, the build provenance and the logs under
 dist/debug/<version>/ for local inspection. That folder is never part of the
@@ -47,12 +48,16 @@ import size_report
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = ROOT / "tools/switch"
-NAME = "yfm-redecomp"
+NAME = "yugiohfmr-nx"
+# The old prefix is cleaned too, so a checkout that came from yfm-redecomp
+# does not keep old builds.
+LEGACY_NAME = "yfm-redecomp"
 VERSION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 DEFAULT_VERSION = "dev-local"
 # Everything dist.py or package_switch.py writes for one version.
 BUILD_FILE_RE = re.compile(
-    rf"{re.escape(NAME)}-.+-switch\.(?:nro|zip|size\.json|build-info\.json)(?:\.sha256)?"
+    rf"(?:{re.escape(NAME)}|{re.escape(LEGACY_NAME)})-.+-switch\."
+    r"(?:nro|zip|size\.json|build-info\.json)(?:\.sha256)?"
 )
 DEBUG_FILES = (
     "memories.elf",

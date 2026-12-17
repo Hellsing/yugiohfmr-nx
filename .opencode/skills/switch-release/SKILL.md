@@ -82,11 +82,11 @@ Record:
 The ZIP is unpacked at the SD card root:
 
 ```text
-switch/yfm-redecomp.nro
-switch/yfm-redecomp/README, LICENSE
-switch/yfm-redecomp/languages/
-switch/yfm-redecomp/game/        (empty, for the player's disc)
-switch/yfm-redecomp/mods/        (shipped data + built-in mod folders)
+switch/yugiohfmr-nx.nro
+switch/yugiohfmr-nx/README.txt, LICENSE
+switch/yugiohfmr-nx/languages/
+switch/yugiohfmr-nx/game/        (empty, for the player's disc)
+switch/yugiohfmr-nx/mods/        (shipped data + built-in mod folders)
 ```
 
 Checks:
@@ -117,6 +117,12 @@ Use the `switch-port` skill checklist. A release is blocked by any of:
 - a built-in mod cannot be toggled, or a foreign code mod is accepted;
 - a crash, hang, or log with an unexplained fatal error;
 - the upgrade-over-old-install path loses `user/`.
+
+The first release after the rename must also verify an upgrade over an
+existing `yfm-redecomp` install: unpacking the new ZIP moves the data in
+`sdmc:/switch/yfm-redecomp/` into `sdmc:/switch/yugiohfmr-nx/`, conflicting
+leftovers stay in the old folder, and the player deletes the old folder and
+old `.nro` after confirming saves.
 
 Record firmware, Atmosphère, install method, resolution and what was tested.
 

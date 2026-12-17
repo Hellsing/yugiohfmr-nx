@@ -23,8 +23,8 @@ order of their names, is kept.
 
 The user directory is where everything the player owns lives: settings,
 controls, memory cards, save states, screenshots, their mods and whatever a
-mod stores. It is `Documents\My Games\YFM Re-Decomp` on Windows and
-`$XDG_DATA_HOME/YFM Re-Decomp` (`~/.local/share/YFM Re-Decomp`) elsewhere; see
+mod stores. It is `Documents\My Games\yugiohfmr-nx` on Windows and
+`$XDG_DATA_HOME/yugiohfmr-nx` (`~/.local/share/yugiohfmr-nx`) elsewhere; see
 [`src/pc/platform/paths.h`](../src/pc/platform/paths.h). A mod in the user
 directory replaces one the release ships with the same `id`.
 
@@ -3397,7 +3397,7 @@ python3 tools/pc/build_mod.py /path/to/mod --target macos
 This preserves the existing `.o` and produces `<library>.dylib` alongside it.
 A manifest with `"library": "life-points"` selects `life-points.dylib` on
 macOS and `life-points.o` on Linux/Windows. Copy the whole mod folder into
-`~/Library/Application Support/YFM Re-Decomp/mods/` on macOS and apply it in
+`~/Library/Application Support/yugiohfmr-nx/mods/` on macOS and apply it in
 the Mods menu.
 
 The compiler uses the same structured LLVM guest-memory translation as the

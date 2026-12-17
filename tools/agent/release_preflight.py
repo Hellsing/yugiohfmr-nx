@@ -44,7 +44,7 @@ from verify import run as run_command  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_DIR = ROOT / ".ecc" / "reports"
-NAME = "yfm-redecomp"
+NAME = "yugiohfmr-nx"
 
 PackageRunner = Callable[[str, Path], Tuple[str, str]]
 

@@ -10,7 +10,7 @@ recorder underneath and the agents' tools.
 **Game > Record replay** (or **F8**, bindable in Game > Controls) starts at
 the game's next frame; **Game > Stop recording** (F8 again) ends it. The
 file goes to the user folder's `replays/` (on Windows
-`Documents\My Games\YFM Re-Decomp\replays\replay-YYYYMMDD-HHMMSS.yfmreplay`),
+`Documents\My Games\yugiohfmr-nx\replays\replay-YYYYMMDD-HHMMSS.yfmreplay`),
 and a notice names it. Closing the game, or anything that restarts it
 (Apply & restart in Mods, a language change, Stop replay), saves it too.
 

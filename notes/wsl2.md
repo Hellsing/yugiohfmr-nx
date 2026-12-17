@@ -106,7 +106,7 @@ then point `origin` at GitHub:
 mkdir -p ~/src && cd ~/src
 git clone file:///mnt/c/Users/<name>/OneDrive/Dokumente/YuGiOh YuGiOh
 cd YuGiOh
-git remote set-url origin https://github.com/Hellsing/Forbidden-Memories-Recompiled-Switch-Enhanced.git
+git remote set-url origin https://github.com/Hellsing/yugiohfmr-nx.git
 ```
 
 After that, the Windows checkout stays the editing surface: commit and push
@@ -151,7 +151,7 @@ intermediates and OneDrive would sync all of it.
 DEST=/mnt/c/Users/laris/OneDrive/Dokumente/YuGiOh/dist
 mkdir -p "$DEST"
 # Replace the previous copy instead of merging into it.
-find "$DEST" -maxdepth 1 -type f -name 'yfm-redecomp-*-switch.*' -delete
+find "$DEST" -maxdepth 1 -type f \( -name 'yugiohfmr-nx-*-switch.*' -o -name 'yfm-redecomp-*-switch.*' \) -delete
 rm -rf "$DEST/debug"
 cp -a "$HOME/src/YuGiOh/dist/." "$DEST/"
 ```

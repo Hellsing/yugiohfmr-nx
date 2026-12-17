@@ -6,17 +6,17 @@ memory model on devkitPro's newlib and libnx, with SDL2 standing in for SDL3.
 
 ## Playing
 
-Unpack `yfm-redecomp-<version>-switch.zip` from a release onto the SD card's
-root, or copy `yfm-redecomp-<version>-switch.nro` alone into `sdmc:/switch/`:
+Unpack `yugiohfmr-nx-<version>-switch.zip` from a release onto the SD card's
+root, or copy `yugiohfmr-nx-<version>-switch.nro` alone into `sdmc:/switch/`:
 
 ```
-sdmc:/switch/yfm-redecomp.nro
-sdmc:/switch/yfm-redecomp/game/       your USA disc's .bin (SLUS-01411)
-sdmc:/switch/yfm-redecomp/mods/       one folder per mod
-sdmc:/switch/yfm-redecomp/languages/  the European translations (from the ZIP)
-sdmc:/switch/yfm-redecomp/user/       saves, save states and settings
-sdmc:/switch/yfm-redecomp/log.txt     the last start's log
-sdmc:/switch/yfm-redecomp/log-previous.txt  the one before it
+sdmc:/switch/yugiohfmr-nx.nro
+sdmc:/switch/yugiohfmr-nx/game/       your USA disc's .bin (SLUS-01411)
+sdmc:/switch/yugiohfmr-nx/mods/       one folder per mod
+sdmc:/switch/yugiohfmr-nx/languages/  the European translations (from the ZIP)
+sdmc:/switch/yugiohfmr-nx/user/       saves, save states and settings
+sdmc:/switch/yugiohfmr-nx/log.txt     the last start's log
+sdmc:/switch/yugiohfmr-nx/log-previous.txt  the one before it
 ```
 
 The `.nro` makes `game/`, `mods/` and `user/` on its first start
@@ -26,6 +26,22 @@ The `.nro` makes `game/`, `mods/` and `user/` on its first start
 Start it **in place of a game**: hold **R** while starting any game, then
 choose it in the Homebrew Menu. Started from the album, homebrew runs as an
 applet with a few hundred MiB, and the game says so instead of starting.
+
+### Upgrading from yfm-redecomp
+
+On its first start, a `yugiohfmr-nx` build moves the player's data out of
+`sdmc:/switch/yfm-redecomp/` into `sdmc:/switch/yugiohfmr-nx/`
+(`Paths_MoveMissing`, `src/pc/platform/paths.c`). When the new folder does not
+exist yet, the old folder is renamed whole. When both exist, only entries
+missing from the new folder move — `user/` (saves, save states and settings),
+the disc in `game/`, additional mods and `environment.txt` — and nothing the
+release ZIP already put in `sdmc:/switch/yugiohfmr-nx/` (`README.txt`,
+`LICENSE`, `languages/`, shipped mods) is replaced. Conflicting leftovers —
+entries the new folder already has — stay in the old folder; emptied
+subfolders and the old folder itself are removed once nothing is left in them,
+and player data is never deleted. Once the saves are confirmed, the player
+deletes any remaining `sdmc:/switch/yfm-redecomp/` and the old
+`sdmc:/switch/yfm-redecomp.nro`.
 
 ### Controls
 
@@ -74,7 +90,7 @@ slot** choosing the slot. A state is tied to the exact `.nro` that made it
   StarChip event (`MEMORIES_EVENT_STARCHIP`, API 6) the maintainer took
   without the mod (PR #181), so the results screen still shows the usual
   prize; only the balance grows.
-- **HD pack:** put `assets-hd` in `sdmc:/switch/yfm-redecomp/mods/`. At
+- **HD pack:** put `assets-hd` in `sdmc:/switch/yugiohfmr-nx/mods/`. At
   internal 1x it is resampled to the console's size and hardly shows; pick
   **Video > Resolution > Internal 2x** or higher. 4x is heavy for the
   Switch's GPU.
@@ -90,7 +106,7 @@ slot** choosing the slot. A state is tied to the exact `.nro` that made it
   (`Switch_ClockRateChanged`, `src/pc/platform/switch.c`). The log says
   `game at 400%: CPU at 1785 MHz`; `MEMORIES_SWITCH_CPU_BOOST=0` keeps
   the standard clock. A clock tool (sys-clk) that sets its own wins.
-- **`environment.txt`** in `sdmc:/switch/yfm-redecomp/`, `NAME=value` per
+- **`environment.txt`** in `sdmc:/switch/yugiohfmr-nx/`, `NAME=value` per
   line (`#` starts a comment), sets the `MEMORIES_*` variables the desktop
   builds read from the environment, each listed at the top of `log.txt`.
   `MEMORIES_TRACE=frames` logs where a frame's time goes, every 120 game
@@ -249,13 +265,14 @@ python3 tools/switch/dist.py --jobs 8
 
 It sets `MEMORIES_VERSION`, runs `build.py`, `package_switch.py` and
 `test_package.py`, then writes
-`yfm-redecomp-<version>-switch.build-info.json` beside them (commit, sizes,
+`yugiohfmr-nx-<version>-switch.build-info.json` beside them (commit, sizes,
 hashes). A local build defaults to the label `dev-local`; a release passes
 `--version v0.3.0-switch.1`. After a successful build, `dist.py` removes the
-other `yfm-redecomp-*-switch.*` files and the other `debug/<version>/` bundles,
+other `yugiohfmr-nx-*-switch.*` files, any pre-rename
+`yfm-redecomp-*-switch.*` files and the other `debug/<version>/` bundles,
 so repeated local builds do not accumulate labels; the current version's files
 are overwritten and its debug bundle is replaced. `--dry-run` prints the
-planned removals. `dist.py` also writes `yfm-redecomp-<version>-switch.size.json`:
+planned removals. `dist.py` also writes `yugiohfmr-nx-<version>-switch.size.json`:
 the `.nro` segments and, from the ELF, the code size by build module, which
 names the model overlays apart from the resident game. `--debug` also copies
 the ELF, the build provenance and the logs to `dist/debug/<version>/`; that
@@ -271,10 +288,10 @@ python3 tools/switch/test_package.py --version v0.3.0-switch.1
 
 `dist/` gets:
 
-- `yfm-redecomp-<version>-switch.nro`: the program alone;
-- `yfm-redecomp-<version>-switch.zip`: unpacked onto the SD card's root,
-  `switch/yfm-redecomp.nro` and `switch/yfm-redecomp/` with a README, the
-  license, `languages/`, `game/` and the shipped data mods;
+- `yugiohfmr-nx-<version>-switch.nro`: the program alone;
+- `yugiohfmr-nx-<version>-switch.zip`: unpacked onto the SD card's root,
+  `switch/yugiohfmr-nx.nro` and `switch/yugiohfmr-nx/` with `README.txt`,
+  `LICENSE`, `languages/`, `game/` and `mods/` (the shipped data mods);
 - a `.sha256` beside each, the `.build-info.json` manifest, and (from
   `dist.py`) the `.size.json` report.
 

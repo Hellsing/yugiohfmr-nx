@@ -58,7 +58,7 @@ def passing_facts(**overrides):
         verify_steps=CORE_STEPS,
         package_status=gates.PASS,
         package_detail="package smoke test passed",
-        nro_path="dist/yfm-redecomp-v0.3.1.1-switch.nro",
+        nro_path="dist/yugiohfmr-nx-v0.3.1.1-switch.nro",
         artifact_commit="abc1234567890",
         nro_version_matches=True,
         nro_detail="Memories_Version and Memories_BuildIdentity match",
@@ -124,9 +124,9 @@ class ZipTests(unittest.TestCase):
         self.assertEqual(
             gates.zip_name_problems(
                 [
-                    "switch/yfm-redecomp.nro",
-                    "switch/yfm-redecomp/README.txt",
-                    "switch/yfm-redecomp/mods/",
+                    "switch/yugiohfmr-nx.nro",
+                    "switch/yugiohfmr-nx/README.txt",
+                    "switch/yugiohfmr-nx/mods/",
                 ]
             ),
             [],
@@ -144,7 +144,7 @@ class ZipTests(unittest.TestCase):
                 self.assertTrue(gates.zip_name_problems([name]), name)
 
     def test_backslashes_are_problems_even_without_dotdot(self) -> None:
-        self.assertTrue(gates.zip_name_problems(["switch\\yfm-redecomp\\a.txt"]))
+        self.assertTrue(gates.zip_name_problems(["switch\\yugiohfmr-nx\\a.txt"]))
 
     def test_a_clean_archive_reports_nothing(self) -> None:
         self.assertEqual(gates.zip_name_problems([]), [])

@@ -1152,8 +1152,8 @@ character without touching a mod:
 
 | system | where |
 | --- | --- |
-| Linux | `~/.local/share/YFM Re-Decomp/` (or `$XDG_DATA_HOME/YFM Re-Decomp/`) |
-| Windows | `Documents\My Games\YFM Re-Decomp\` |
+| Linux | `~/.local/share/yugiohfmr-nx/` (or `$XDG_DATA_HOME/yugiohfmr-nx/`) |
+| Windows | `Documents\My Games\yugiohfmr-nx\` |
 
 `MEMORIES_USER_DIR` overrides it if you would rather keep it somewhere else.
 

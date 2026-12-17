@@ -1448,8 +1448,8 @@ blue, as without the credits.
 ### Where the player's files go
 
 Nothing the player owns lives beside the game any more. `platform/paths.c`
-resolves one user directory -- `Documents\My Games\YFM Re-Decomp` on Windows,
-`$XDG_DATA_HOME/YFM Re-Decomp` (`~/.local/share/YFM Re-Decomp`) elsewhere,
+resolves one user directory -- `Documents\My Games\yugiohfmr-nx` on Windows,
+`$XDG_DATA_HOME/yugiohfmr-nx` (`~/.local/share/yugiohfmr-nx`) elsewhere,
 `MEMORIES_USER_DIR` instead of either -- and everything the port writes goes
 under it:
 
@@ -1493,7 +1493,7 @@ When a write there fails, the player is told where and why, never only that
 it failed (`Paths_WriteError`, `paths.h`): the full path as Explorer shows it
 and the system's own reason (FormatMessage, in the user's language, on
 Windows; strerror elsewhere), e.g. `Could not save settings to
-C:\Users\...\Documents\My Games\YFM Re-Decomp\settings.txt: Access is
+C:\Users\...\Documents\My Games\yugiohfmr-nx\settings.txt: Access is
 denied.` When Windows denies access inside Documents, one sentence follows:
 an antivirus's "ransomware protection" or Windows' "Controlled folder access"
 may be blocking the Documents folder; allow `memories-pc.exe` there (Avast's

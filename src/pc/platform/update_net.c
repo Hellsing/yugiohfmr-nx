@@ -21,7 +21,7 @@
 extern char **environ;
 #endif
 
-#define USER_AGENT "yfm-redecomp-updater"
+#define USER_AGENT "yugiohfmr-nx-updater"
 
 static void say(char *why, size_t size, const char *text)
 {

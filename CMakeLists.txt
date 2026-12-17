@@ -68,6 +68,8 @@ if(BUILD_TESTING)
     memories_host_test(save_menu
         tests/host/save_menu_test.c src/pc/saves/save_menu.c src/pc/saves/save_slots.c
         src/pc/platform/paths.c)
+    # The Switch install folder's move from its old name: missing files only.
+    memories_host_test(paths_migrate tests/host/paths_migrate_test.c src/pc/platform/paths.c)
 
     # Save-state chunks, remapping and the translated-build symbol table.
     memories_host_test(state_io tests/host/state_io_test.c src/pc/guest/state_io.c)

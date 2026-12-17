@@ -8,8 +8,8 @@
  *  - the user directory, which holds everything the player owns: settings,
  *    controls, save slots, save states, screenshots, their own mods and
  *    whatever a mod stores. On Windows that is
- *    Documents\My Games\YFM Re-Decomp; elsewhere $XDG_DATA_HOME/YFM Re-Decomp
- *    (~/.local/share/YFM Re-Decomp). A file named portable.txt in the
+ *    Documents\My Games\yugiohfmr-nx; elsewhere $XDG_DATA_HOME/yugiohfmr-nx
+ *    (~/.local/share/yugiohfmr-nx). A file named portable.txt in the
  *    program directory makes it user/ there instead (portable mode).
  *    MEMORIES_USER_DIR names another and wins over both. When that folder
  *    has no saves but saves/ beside the game does (where the port keeps
@@ -28,7 +28,10 @@
 const char *Paths_UserDir(void);
 /* The Switch's one folder for everything: the program directory, with the
  * player's files in user/ under it. */
-#define PATHS_SWITCH_DIR "sdmc:/switch/yfm-redecomp"
+#define PATHS_SWITCH_DIR "sdmc:/switch/yugiohfmr-nx"
+/* The install folder before the rename; the first start merges what it
+ * holds into PATHS_SWITCH_DIR without replacing the new release's files. */
+#define PATHS_SWITCH_LEGACY_DIR "sdmc:/switch/yfm-redecomp"
 const char *Paths_ProgramDir(void);
 /* Join a relative path onto a root, creating the directories above it in the
  * user root's case. Both return 0 on success, -1 if it would not fit. */
@@ -54,6 +57,19 @@ const char *Paths_ModDataDir(void);
 int Paths_Program(char *out, size_t size, const char *relative);
 /* Create a directory and every directory above it. 0 on success. */
 int Paths_MakeDirs(const char *path);
+/* Move what `from` holds into `to` without replacing or deleting anything
+ * already in `to`. `from` absent is 0 and creates nothing; `from` not a
+ * folder (a link included) or `to` an existing non-folder is -1 with nothing
+ * changed. When `to` is absent it is tried as one rename, and made and
+ * filled entry by entry when that fails. An entry `to` lacks is moved whole,
+ * a link without being followed; a real folder the rename refused is made
+ * and merged into; files that will not rename stay in `from`. Folders both
+ * hold are merged, and an entry `to` already has (a link counted by its name)
+ * stays in `from`. Returns 0 when `from` is gone or was absent, 1 when
+ * `from` is left holding only entries `to` already has, and -1 when something
+ * failed (an unreadable or unmovable entry, a name too long, an empty folder
+ * that could not be removed, or a refused `from`/`to`). */
+int Paths_MoveMissing(const char *from, const char *to);
 /* A folder this process cannot write into (one a file manager, a backup tool
  * or another account made, so it is not the app's own) replaced by one it can,
  * without losing anything in it. Every file in `folder` that can be read is

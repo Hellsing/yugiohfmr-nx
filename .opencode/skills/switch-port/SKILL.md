@@ -63,8 +63,8 @@ python3 tools/switch/test_package.py --version "$MEMORIES_VERSION"
 
 Outputs:
 
-- `dist/yfm-redecomp-<version>-switch.nro` — the artifact to hand over.
-- `dist/yfm-redecomp-<version>-switch.zip`
+- `dist/yugiohfmr-nx-<version>-switch.nro` — the artifact to hand over.
+- `dist/yugiohfmr-nx-<version>-switch.zip`
 - `.sha256` beside each.
 - `tmp/switch/memories.nro` — the ELF, logs and build ID beside it; intermediate.
 

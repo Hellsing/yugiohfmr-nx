@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME = "yfm-redecomp"
+NAME = "yugiohfmr-nx"
 FOLDER = f"switch/{NAME}"
 FORBIDDEN_SUFFIXES = {
     ".bin",

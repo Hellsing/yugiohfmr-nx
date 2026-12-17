@@ -69,12 +69,12 @@ def passing_facts():
 class ArtifactPathTests(unittest.TestCase):
     def test_names_carry_the_full_tag_and_the_switch_suffix(self) -> None:
         nro, archive = preflight.artifact_paths("v0.1.0-dev.3", Path("dist"))
-        self.assertEqual(nro.name, "yfm-redecomp-v0.1.0-dev.3-switch.nro")
-        self.assertEqual(archive.name, "yfm-redecomp-v0.1.0-dev.3-switch.zip")
+        self.assertEqual(nro.name, "yugiohfmr-nx-v0.1.0-dev.3-switch.nro")
+        self.assertEqual(archive.name, "yugiohfmr-nx-v0.1.0-dev.3-switch.zip")
 
     def test_switch_release_names_match_the_published_assets(self) -> None:
         nro, _ = preflight.artifact_paths("v0.3.0-switch.2", Path("dist"))
-        self.assertEqual(nro.name, "yfm-redecomp-v0.3.0-switch.2-switch.nro")
+        self.assertEqual(nro.name, "yugiohfmr-nx-v0.3.0-switch.2-switch.nro")
 
 
 class BuildLabelTests(unittest.TestCase):
@@ -323,8 +323,8 @@ class ArchiveTests(unittest.TestCase):
 
     def test_a_clean_archive_has_no_problems(self) -> None:
         with zipfile.ZipFile(self.path, "w") as bundle:
-            bundle.writestr("switch/yfm-redecomp.nro", b"x")
-            bundle.writestr("switch/yfm-redecomp/README.txt", b"x")
+            bundle.writestr("switch/yugiohfmr-nx.nro", b"x")
+            bundle.writestr("switch/yugiohfmr-nx/README.txt", b"x")
         self.assertEqual(preflight.inspect_archive(self.path), [])
 
     def test_an_escaping_entry_is_reported(self) -> None:
@@ -336,7 +336,7 @@ class ArchiveTests(unittest.TestCase):
 
     def test_a_symbolic_link_entry_is_reported(self) -> None:
         with zipfile.ZipFile(self.path, "w") as bundle:
-            info = zipfile.ZipInfo("switch/yfm-redecomp/link")
+            info = zipfile.ZipInfo("switch/yugiohfmr-nx/link")
             info.external_attr = (0o120777 << 16)
             bundle.writestr(info, "/etc/passwd")
         problems = preflight.inspect_archive(self.path)
